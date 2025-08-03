@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodFusion | Home</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    function openJoinForm() {
+      document.getElementById("joinForm").style.display = "block";
+    }
+    function acceptCookies() {
+      document.getElementById("cookieConsent").style.display = "none";
+    }
+  </script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #fffaf4; }
+    header, footer { background: #e67e22; color: white; padding: 15px; text-align: center; }
+    nav ul { list-style-type: none; padding: 0; display: flex; justify-content: center; background: #f39c12; }
+    nav li { margin: 0 15px; }
+    nav a { color: white; text-decoration: none; font-weight: bold; }
+    .intro { padding: 50px; text-align: center; background: #fdebd0; }
+    .news-feed, .carousel { padding: 30px; text-align: center; }
+    .footer-links a { margin: 0 10px; color: white; text-decoration: none; }
+    .modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 20px; box-shadow: 0 0 10px rgba(0,0,0,0.3); z-index: 10; }
+    #cookieConsent { position: fixed; bottom: 0; background: #222; color: white; width: 100%; text-align: center; padding: 10px; }
+    button { padding: 10px 20px; margin-top: 10px; background: #e67e22; color: white; border: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FoodFusion</h1>
+    <p>Home of Culinary Creativity</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="recipes.html">Recipe Collection</a></li>
+      <li><a href="community.html">Community Cookbook</a></li>
+      <li><a href="resources.html">Culinary Resources</a></li>
+      <li><a href="education.html">Educational Resources</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+
+  <section class="intro">
+    <h2>Welcome to FoodFusion</h2>
+    <p>Promoting home cooking and culinary creativity for food lovers everywhere.</p>
+    <button onclick="openJoinForm()">Join Us</button>
+  </section>
+
+  <section class="news-feed">
+    <h3>Featured Recipes & Culinary Trends</h3>
+    <p>Coming soon: Latest food trends and hand-picked recipes by our chefs.</p>
+  </section>
+
+  <section class="carousel">
+    <h3>Upcoming Cooking Events</h3>
+    <p>Join live sessions, cook-alongs, and expert-led webinars. Stay tuned!</p>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Cookie Policy</a>
+      <a href="#">Facebook</a>
+      <a href="#">Instagram</a>
+      <a href="#">Twitter</a>
+    </div>
+  </footer>
+
+  <div id="joinForm" class="modal">
+    <form id="joinUsForm" method="post" action="register.php">
+      <h2>Join FoodFusion</h2>
+      <label>First Name</label>
+      <input type="text" name="firstName" required>
+      <label>Last Name</label>
+      <input type="text" name="lastName" required>
+      <label>Email</label>
+      <input type="email" name="email" required>
+      <label>Password</label>
+      <input type="password" name="password" required>
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  <div id="cookieConsent">
+    <p>We use cookies to enhance your experience. <a href="#" style="color:#f39c12">Learn more</a>.</p>
+    <button onclick="acceptCookies()">Accept</button>
+  </div>
+</body>
+</html>

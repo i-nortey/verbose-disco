@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Submit Recipe</title>
+</head>
+<body>
+  <h2>Submit Your Recipe</h2>
+  <form method="POST" action="submit_recipe.php">
+    <label>Title</label>
+    <input type="text" name="title" required><br>
+    <label>Description</label>
+    <textarea name="description" required></textarea><br>
+    <label>Category</label>
+    <input type="text" name="category" required><br>
+    <label>Difficulty</label>
+    <input type="text" name="difficulty" required><br>
+    <label>Ingredients</label>
+    <textarea name="ingredients" required></textarea><br>
+    <label>Instructions</label>
+    <textarea name="instructions" required></textarea><br>
+    <button type="submit">Submit Recipe</button>
+  </form>
+</body>
+</html>
