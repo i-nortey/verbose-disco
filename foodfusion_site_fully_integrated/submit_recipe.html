@@ -2,24 +2,202 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Submit Recipe</title>
+  <title>Submit Recipe - FoodFusion</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .recipe-form-container { max-width: 700px; margin: 0 auto; padding: 20px; }
+    .form-section { 
+        background: white; 
+        padding: 25px; 
+        margin-bottom: 20px; 
+        border-radius: 8px; 
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+    }
+    .form-section h3 {
+        color: #e67e22;
+        margin-top: 0;
+        border-bottom: 2px solid #f8f9fa;
+        padding-bottom: 10px;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { 
+        display: block; 
+        margin-bottom: 8px; 
+        font-weight: bold; 
+        color: #333; 
+    }
+    .form-group input, .form-group textarea, .form-group select { 
+        width: 100%; 
+        padding: 12px; 
+        border: 2px solid #ddd; 
+        border-radius: 6px; 
+        box-sizing: border-box;
+        font-size: 14px;
+        transition: border-color 0.3s;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+        border-color: #e67e22;
+        outline: none;
+    }
+    .form-group textarea { resize: vertical; }
+    .ingredients-textarea { height: 150px; }
+    .instructions-textarea { height: 200px; }
+    .submit-btn { 
+        background: #e67e22; 
+        color: white; 
+        padding: 15px 40px; 
+        border: none; 
+        border-radius: 6px; 
+        cursor: pointer; 
+        font-size: 16px;
+        font-weight: bold;
+        transition: all 0.3s;
+    }
+    .submit-btn:hover { 
+        background: #d35400;
+        transform: translateY(-2px);
+    }
+    .back-link { 
+        display: inline-block; 
+        margin-bottom: 20px; 
+        color: #e67e22; 
+        text-decoration: none;
+        padding: 10px;
+        border-radius: 4px;
+        transition: background 0.3s;
+    }
+    .back-link:hover {
+        background: #f8f9fa;
+    }
+    .form-tips {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 6px;
+        margin-bottom: 20px;
+        border-left: 4px solid #e67e22;
+    }
+    .form-tips h4 {
+        margin-top: 0;
+        color: #e67e22;
+    }
+    .required {
+        color: #e74c3c;
+    }
+  </style>
 </head>
 <body>
-  <h2>Submit Your Recipe</h2>
-  <form method="POST" action="submit_recipe.php">
-    <label>Title</label>
-    <input type="text" name="title" required><br>
-    <label>Description</label>
-    <textarea name="description" required></textarea><br>
-    <label>Category</label>
-    <input type="text" name="category" required><br>
-    <label>Difficulty</label>
-    <input type="text" name="difficulty" required><br>
-    <label>Ingredients</label>
-    <textarea name="ingredients" required></textarea><br>
-    <label>Instructions</label>
-    <textarea name="instructions" required></textarea><br>
-    <button type="submit">Submit Recipe</button>
-  </form>
+  <div class="recipe-form-container">
+    <a href="dashboard.html" class="back-link">← Back to Dashboard</a>
+    
+    <div class="form-section">
+      <h2>Share Your Recipe</h2>
+      <p>Help grow our community cookbook by sharing your favorite recipe!</p>
+      
+      <div class="form-tips">
+        <h4>💡 Tips for Great Recipes</h4>
+        <ul>
+          <li>Be specific with measurements and cooking times</li>
+          <li>Include any special techniques or tips</li>
+          <li>Mention dietary restrictions if applicable</li>
+          <li>Add personal touches that make your recipe special</li>
+        </ul>
+      </div>
+    </div>
+    
+    <form method="POST" action="submit_recipe.php">
+      <div class="form-section">
+        <h3>Basic Information</h3>
+        
+        <div class="form-group">
+          <label>Recipe Title <span class="required">*</span></label>
+          <input type="text" name="title" required placeholder="e.g., Grandma's Famous Chocolate Chip Cookies" maxlength="100">
+        </div>
+        
+        <div class="form-group">
+          <label>Description <span class="required">*</span></label>
+          <textarea name="description" required placeholder="Tell us about this recipe. What makes it special? When do you like to make it?"></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label>Category <span class="required">*</span></label>
+          <select name="category" required>
+            <option value="">Select a category</option>
+            <option value="Appetizer">Appetizer</option>
+            <option value="Breakfast">Breakfast</option>
+            <option value="Lunch">Lunch</option>
+            <option value="Dinner">Dinner</option>
+            <option value="Main Course">Main Course</option>
+            <option value="Side Dish">Side Dish</option>
+            <option value="Dessert">Dessert</option>
+            <option value="Beverage">Beverage</option>
+            <option value="Snack">Snack</option>
+            <option value="Soup">Soup</option>
+            <option value="Salad">Salad</option>
+            <option value="Vegetarian">Vegetarian</option>
+            <option value="Vegan">Vegan</option>
+            <option value="Gluten-Free">Gluten-Free</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label>Difficulty Level <span class="required">*</span></label>
+          <select name="difficulty" required>
+            <option value="">Select difficulty</option>
+            <option value="Easy">Easy - Perfect for beginners</option>
+            <option value="Medium">Medium - Some cooking experience helpful</option>
+            <option value="Hard">Hard - Advanced techniques required</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="form-section">
+        <h3>Recipe Details</h3>
+        
+        <div class="form-group">
+          <label>Ingredients <span class="required">*</span></label>
+          <textarea name="ingredients" class="ingredients-textarea" required placeholder="List all ingredients with measurements. One ingredient per line:
+
+- 2 cups all-purpose flour
+- 1 cup granulated sugar
+- 1/2 cup unsalted butter, softened
+- 2 large eggs
+- 1 tsp vanilla extract
+- 1/2 tsp baking powder
+- 1/4 tsp salt
+- 1 cup chocolate chips"></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label>Instructions <span class="required">*</span></label>
+          <textarea name="instructions" class="instructions-textarea" required placeholder="Provide step-by-step instructions:
+
+1. Preheat oven to 350°F (175°C). Line baking sheets with parchment paper.
+
+2. In a large bowl, cream together butter and sugar until light and fluffy, about 3-4 minutes.
+
+3. Beat in eggs one at a time, then stir in vanilla.
+
+4. In a separate bowl, whisk together flour, baking powder, and salt.
+
+5. Gradually blend the flour mixture into the creamed mixture.
+
+6. Stir in chocolate chips.
+
+7. Drop rounded tablespoons of dough onto prepared baking sheets.
+
+8. Bake for 9-11 minutes or until golden brown.
+
+9. Cool on baking sheet for 2 minutes before transferring to wire rack."></textarea>
+        </div>
+      </div>
+      
+      <div class="form-section">
+        <button type="submit" class="submit-btn">🚀 Share My Recipe</button>
+        <p><small><span class="required">*</span> Required fields</small></p>
+        <p><small>By submitting, you agree to share this recipe with the FoodFusion community.</small></p>
+      </div>
+    </form>
+  </div>
 </body>
 </html>
